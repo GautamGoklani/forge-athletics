@@ -112,7 +112,7 @@ The account script expects local verification and reset links in .local/api.log.
 
 ## Local limitations
 
-The API runs on Node locally and on Cloudflare Workers when hosted. It has not been deployed yet. Bot protection such as Turnstile is not included. The built frontend lives in apps/web/dist. No external accounts or deployment are required locally.
+The API runs on Node locally and on Cloudflare Workers when hosted. The hosted copy is at https://forge.gautamgoklani.com. Bot protection such as Turnstile is not included. The built frontend lives in apps/web/dist. No external accounts or deployment are required locally.
 
 ## Operations guide
 
@@ -132,6 +132,19 @@ Use the dashboard sidebar for staff tasks. On mobile swipe the horizontal naviga
 
 These POST endpoints require the same session and JSON header as the core API. See packages/shared/rules.ts for the validated form payloads. The second migration adds studio_config, requests, blocks, audit, referrals and schedule_seed. The third adds rewards, the paused time and billing cycles of memberships, and enquiry replies. Data files and local mail logs must remain outside version control.
 
+## Hosting
+
+Vercel serves the site, Cloudflare runs the API and Neon holds the database. vercel.json forwards /api to the Worker, so the browser sees one address and sign-in cookies need no cross-site settings. Vercel builds each push to main. The API is published separately with pnpm worker:deploy.
+
+Vercel adds a shared PROXY_KEY to forwarded requests. The Worker trusts the visitor address from Vercel only when that key matches, so throttling counts each visitor separately. Store the same random value in both places and redeploy the site after changing it:
+
+```powershell
+npx wrangler@4.172.1 secret put PROXY_KEY
+npx vercel env add PROXY_KEY production --sensitive
+```
+
+Deploy the site through GitHub. A direct vercel deploy from this folder tried to upload the ignored .local folder.
+
 ## Cloudflare Workers
 
 The Workers free plan allows 10 ms of CPU per request. Waiting for the database does not count. To stay inside it, PostgreSQL builds the JSON and hashes passwords, staff bookings have a separate request, and compression is left to Cloudflare. tests/cpu.mjs measures each kind of request and fails above 10 ms. Admins and trainers see bookings from the last 90 and 30 days.
@@ -141,9 +154,10 @@ worker.ts passes every /api request to one Durable Object, which keeps its datab
 Try it locally with the Forge database running. The first run downloads Wrangler.
 
 ```powershell
-pnpm build
 pnpm worker
 ```
+
+This serves the API on port 8787. To use the site with it, start Vite with API_PORT set to 8787.
 
 ### First deployment
 
@@ -162,7 +176,7 @@ npx wrangler@4.172.1 login
 npx wrangler@4.172.1 hyperdrive create forge --caching-disabled --connection-string="your connection string"
 ```
 
-3. Replace http://127.0.0.1:5175 in apps/web/public/sitemap.xml with the address of the site, then publish.
+3. Set WEB_ORIGIN in wrangler.jsonc and the addresses in apps/web/public/sitemap.xml to the address of the site, and publish the API. Put the Worker address it prints into vercel.json.
 
 ```powershell
 pnpm worker:deploy
@@ -181,7 +195,7 @@ npx wrangler@4.172.1 secret put MAIL_FROM
 update accounts set role='admin' where space='studio' and email='you@example.com' and verified;
 ```
 
-With a custom domain, add WEB_ORIGIN (for example https://forge.example) to vars in wrangler.jsonc, so email links and check-in codes always use it. After deploying, check CPU time in the Cloudflare dashboard. The first request after a quiet period uses more.
+Email links and check-in codes use WEB_ORIGIN. After deploying, check CPU time in the Cloudflare dashboard. The first request after a quiet period uses more.
 
 ## Deployment preparation
 
