@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>http://127.0.0.1:5175/</loc></url>
+<url><loc>http://127.0.0.1:5175/classes</loc></url>
+<url><loc>http://127.0.0.1:5175/schedule</loc></url>
+<url><loc>http://127.0.0.1:5175/memberships</loc></url>
+<url><loc>http://127.0.0.1:5175/trainers</loc></url>
+<url><loc>http://127.0.0.1:5175/studio</loc></url>
+<url><loc>http://127.0.0.1:5175/classes/strength-conditioning</loc></url>
+<url><loc>http://127.0.0.1:5175/classes/hiit</loc></url>
+<url><loc>http://127.0.0.1:5175/classes/functional-training</loc></url>
+<url><loc>http://127.0.0.1:5175/classes/boxing-fitness</loc></url>
+<url><loc>http://127.0.0.1:5175/classes/indoor-cycling</loc></url>
+<url><loc>http://127.0.0.1:5175/classes/yoga-mobility</loc></url>
+<url><loc>http://127.0.0.1:5175/classes/pilates</loc></url>
+<url><loc>http://127.0.0.1:5175/classes/core-recovery</loc></url>
+<url><loc>http://127.0.0.1:5175/trainers/arjun-mehta</loc></url>
+<url><loc>http://127.0.0.1:5175/trainers/ananya-rao</loc></url>
+<url><loc>http://127.0.0.1:5175/trainers/kabir-singh</loc></url>
+<url><loc>http://127.0.0.1:5175/trainers/maya-iyer</loc></url>
+<url><loc>http://127.0.0.1:5175/trainers/dev-malik</loc></url>
+<url><loc>http://127.0.0.1:5175/trainers/tara-sen</loc></url>
+</urlset>

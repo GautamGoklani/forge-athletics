@@ -1,0 +1,63 @@
+/* Shared components, pop-ups and the dark theme. Loaded after club.css and responsive.css. */
+:root{--bg:#fff;--good:#007655;--bad:#c02626;--scroll:#b4c2d4;background:var(--bg);color-scheme:light}
+:root.night{--bg:#08172a;--paper:#122743;--ink:#eff5ff;--muted:#b4c7df;--soft:#1c3454;--blue:#87b6ff;--line:#ffffff2b;--good:#5fd6ae;--bad:#ff9b94;--scroll:#4a648a;color-scheme:dark}
+body{background:var(--bg);color:var(--ink)}
+h1.title,h2.title{font-size:clamp(42px,4.35vw,84px);margin:15px 0 30px}
+.green{color:var(--good)}.full{color:var(--muted)}.error{display:block;color:var(--bad);font-size:14px;font-weight:500;margin-top:6px}p.error{margin:0}
+input[aria-invalid=true]{border-color:var(--bad)}
+.btn.danger{background:#c02626;color:#fff}.btn.danger:hover{background:#9c1c1c}.outline.danger{color:var(--bad);border-color:currentColor}.outline.danger:hover{background:#c02626;border-color:#c02626;color:#fff}
+.btn:disabled{transform:none}.busy :is(.btn,.outline){cursor:progress;opacity:.7}
+.textLink.flat{margin:0}.line .textLink,.row .textLink{margin:0}
+.badge{display:inline-flex;align-items:center;padding:4px 11px;border-radius:20px;background:var(--soft);font-size:13px;font-weight:600;white-space:nowrap}.badge.good{color:var(--good)}.badge.bad{color:var(--bad)}
+.note{padding:13px 15px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:15px}
+.narrow{max-width:calc(620px + 2*var(--pad))}.narrow .btn{align-self:flex-start}
+.tight{gap:12px}.stack>p{margin:0}.actionsRow{margin-top:26px}
+.copyLine{display:flex;gap:9px;align-items:center}.copyLine input{margin:0;flex:1;font-size:14px;background:var(--soft)}
+.dayHead{font-size:20px;margin:34px 0 13px}.dates+.dayHead,.dayHead:first-child{margin-top:20px}
+.filters+.toolbar{margin-top:10px}.toolbar .tabs{margin:0}.tile h3+small{margin:8px 0 0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.detail .square{max-width:440px;justify-self:center}.hint{text-align:center}
+.themeTop{display:grid;place-items:center}.themeRow{align-items:center;gap:12px;font-size:17px;color:var(--muted)}
+#toasts{position:fixed;inset:auto;width:0;height:0;padding:0;border:0;margin:0;overflow:visible;background:none}
+
+/* Scrollbars */
+*{scrollbar-color:var(--scroll) transparent;scrollbar-width:thin}
+
+/* Pop-ups: the header stays put and only the body scrolls, inside the rounded corners. */
+dialog{width:min(510px,calc(100vw - 28px));max-height:min(780px,calc(100dvh - 36px));overflow:hidden}
+dialog[open]{display:flex}
+.sheet{display:flex;flex-direction:column;min-height:0;width:100%;max-height:inherit}
+.sheetHead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px 16px;border-bottom:1px solid var(--line)}
+.sheetHead h2{font-size:23px;line-height:1.15;letter-spacing:-.035em;margin:0}.sheetHead .icon{flex:none;width:38px;min-height:38px}
+.sheetBody{padding:20px 24px 26px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable both-edges;gap:17px}
+.sheetBody>*{flex-shrink:0}.sheetBody .strip{height:150px;object-position:50% 22%}.sheetBody .pick{max-width:none}.sheetBody>.btn{width:100%}
+dialog .options{max-height:210px;overscroll-behavior:contain}
+.options{overscroll-behavior:contain;z-index:20}
+.group{display:flex;flex-direction:column;gap:13px;padding-top:18px;border-top:1px solid var(--line)}.group h3{font-size:18px}.group>:is(.outline,.btn){align-self:flex-start}.group p{margin:0}.group .entry{padding:11px 0}.group .entry:first-of-type{border-top:none}
+.summary{margin:0;display:grid;border:1px solid var(--line);border-radius:14px;padding:4px 16px}.summary div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:11px 0}.summary div+div{border-top:1px solid var(--line)}.summary dt{color:var(--muted);font-size:14px}.summary dd{margin:0;font-weight:600}
+.success{display:flex;gap:14px;align-items:center}.success i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#007655;color:#fff}.success p{margin:0}
+.pass-box{padding:15px 16px}.pass-box .line{width:100%}.pass-box .row{gap:10px}.pass-box p{text-align:center;font-size:15px}.qr{border-radius:10px;width:190px}
+dialog .dates{margin:0}.photos{margin-top:10px}.sheetBody>.outline{justify-content:center;text-align:center}.sheetBody .entry small{font-size:13px}.sheetBody .tabs{margin:0}.sheetBody h3{font-size:18px}
+
+/* Dark theme */
+header,.next{background:var(--bg)}header{border-color:var(--line)}.brand{color:var(--ink)}
+.night .visibleNav{background:var(--bg);box-shadow:0 20px 30px #0006}
+.night :is(.btn,.tabs button[aria-pressed=true],.dates button[aria-pressed=true],.toggle[aria-pressed=true] i,.featured .outline):not(.ghost,.danger){color:#0a1933}
+.night .btn:not(.ghost,.danger):hover{background:#b4d1ff;color:#0a1933}.night .dates button[aria-pressed=true] small{color:#0a1933}
+.night .btn.ghost{color:var(--ink)}.night .btn.ghost:hover{background:var(--ink);color:#0a1933}
+.night :is(input,textarea,.pick>button){border-color:#46608a}.night :is(.outline,.icon){border-color:#57729b}
+.night .tile>svg{color:#0c2140}.night .featured{background:#1747c4;border-color:#5a88f5}.night .featured .outline{color:#1645c8}.night .facts{background:#0d2444}
+.night dialog{box-shadow:0 30px 120px #000a}
+.night .hero{background:#08172a;color:#eff5ff}.night .heroText em{color:#9cc3ff}.night .heroText p{color:#d3e1f4}.night .hero .ghost{border-color:#d3e1f4}
+.night .hero .cover{filter:brightness(.78)}
+.night .hero:after{background:linear-gradient(90deg,#08172af7 0%,#08172ae0 26%,#08172a00 60%)}.night .hero:before{background:linear-gradient(0deg,#08172acc,transparent)}
+.night .controls button{border-color:#d3e1f4aa}.night .track{background:#ffffff40}.night .track i{background:#87b6ff}
+@media(max-width:1020px){.mobileOnly.themeRow{display:flex}nav:not(.visibleNav) .themeRow{display:none}.themeTop{display:none}}
+@media(max-width:920px){.three{grid-template-columns:1fr}.three .tile{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}.three .tile>svg{display:none}}
+@media(max-width:720px){
+ h1.title,h2.title{font-size:11vw;margin-bottom:23px}
+ .night .hero:after{background:linear-gradient(#08172a 0%,#08172a00 18%)}.night .hero:before{display:none}.night .controls button{background:#122743}
+ dialog{max-height:calc(100dvh - 24px)}.sheetHead{padding:16px 18px 13px}.sheetBody{padding:17px 14px 20px}
+ .session{padding:15px 0}.session>div:nth-child(2){margin-bottom:2px}.dayHead{margin:26px 0 8px}
+ .toolbar{gap:14px}.actionsRow .btn{flex:1 1 100%}
+}
+@media(min-width:721px) and (max-width:920px){.night .frame0{background:#08172a}}
