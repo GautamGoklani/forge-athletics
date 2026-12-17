@@ -1,20 +1,15 @@
 {
- // Cloudflare Worker that serves the API and the built site. Setup steps are in the README.
+ // Cloudflare Worker that serves the API. Vercel serves the site, see vercel.json. Setup steps are in the README.
  "name": "forge-athletics",
  "main": "apps/api/worker.ts",
  "compatibility_date": "2026-12-01",
  "compatibility_flags": ["nodejs_compat"],
- "assets": {
-  "directory": "apps/web/dist",
-  "not_found_handling": "single-page-application",
-  "run_worker_first": ["/api/*"]
- },
- // Replace the id with the one printed by "wrangler hyperdrive create ... --caching-disabled".
- "hyperdrive": [{"binding": "HYPERDRIVE", "id": "REPLACE_WITH_HYPERDRIVE_ID"}],
+ // Printed by "wrangler hyperdrive create ... --caching-disabled". It is an identifier, not a credential.
+ "hyperdrive": [{"binding": "HYPERDRIVE", "id": "f6d15fbbddc34d1198f7580c11eee61f"}],
  "durable_objects": {"bindings": [{"name": "STUDIO", "class_name": "Studio"}]},
  "migrations": [{"tag": "v1", "new_sqlite_classes": ["Studio"]}],
  // Where the API runs. Choose the region of the database before the first deployment.
- "vars": {"DB_REGION": "apac"},
+ "vars": {"DB_REGION": "apac", "WEB_ORIGIN": "https://forge.gautamgoklani.com"},
  "triggers": {"crons": ["15 * * * *"]},
  "observability": {"enabled": true}
 }

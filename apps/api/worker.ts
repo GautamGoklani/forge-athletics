@@ -1,3 +1,4 @@
+import {timingSafeEqual} from 'node:crypto'
 import postgres from 'postgres'
 import {createApi} from './app'
 import {tidy} from './db'
@@ -8,15 +9,24 @@ type Stub={fetch:(request:Request|string)=>Promise<Response>}
 export type Env={
  HYPERDRIVE:{connectionString:string},
  STUDIO:{idFromName:(name:string)=>unknown,get:(id:unknown,options?:{locationHint:string})=>Stub},
- DB_REGION?:string,WEB_ORIGIN?:string,RESEND_API_KEY?:string,MAIL_FROM?:string
+ DB_REGION?:string,WEB_ORIGIN?:string,PROXY_KEY?:string,RESEND_API_KEY?:string,MAIL_FROM?:string
 }
-const api=createApi(c=>c.req.header('CF-Connecting-IP')||'local')
+/** The site on Vercel forwards /api here, so every visitor arrives from a Vercel address. The shared key proves that the
+ request came through it, and only then is the visitor address it reports used for throttling. */
+let proxyKey:string|undefined
+const proxied=(key?:string)=>{
+ if(!proxyKey||!key)return false
+ const a=Buffer.from(key),b=Buffer.from(proxyKey)
+ return a.length===b.length&&timingSafeEqual(a,b)
+}
+const api=createApi(c=>(proxied(c.req.header('X-Proxy-Key'))&&c.req.header('X-Vercel-Forwarded-For'))||c.req.header('CF-Connecting-IP')||'local')
 /**
  * The API runs in one Durable Object, because a plain Worker must reconnect to the database on every request
  * and connecting alone can use up the free plan's 10 ms. Idle connections close after a minute so it can sleep.
  */
 export class Studio{
  constructor(_:unknown,private env:Env){
+ proxyKey=env.PROXY_KEY
  provide({sql:postgres(env.HYPERDRIVE.connectionString,{max:3,idle_timeout:60,fetch_types:false,socket} as postgres.Options<{}>),origin:env.WEB_ORIGIN||'http://127.0.0.1',send:mailer(env)})
  }
  async fetch(request:Request){

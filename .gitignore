@@ -6,4 +6,5 @@ test-results/
 playwright-report/
 *.log
 .wrangler/
+.vercel/
 .dev.vars

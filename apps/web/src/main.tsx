@@ -12,6 +12,7 @@ const Account=React.lazy(()=>import('./account').then(m=>({default:m.Auth})))
 const Dashboard=React.lazy(()=>import('./account').then(m=>({default:m.Dashboard})))
 const Demo=React.lazy(()=>import('./account').then(m=>({default:m.Demo})))
 import {Schedule} from './schedule'
+import {analytics} from './analytics'
 import './club.css'
 import './responsive.css'
 import './theme.css'
@@ -46,4 +47,5 @@ function App(){
  <footer className="wrap"><div className="line"><Brand/><Go to="/demo" ghost>Explore demo dashboards</Go></div><div className="line">{links.slice(1).map(([url,name])=><Link key={url} to={url}>{name}</Link>)}<small>© 2026 Forge Athletics · Fictional portfolio studio</small></div></footer>
  <div id="toasts" popover="manual"><Toaster theme={dark?'dark':'light'} richColors position="bottom-center"/></div></Context.Provider>
 }
+analytics()
 createRoot(document.getElementById('root')!).render(<QueryClientProvider client={client}><BrowserRouter><App/></BrowserRouter></QueryClientProvider>)

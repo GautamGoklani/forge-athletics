@@ -8,7 +8,7 @@
     "staff": "node --env-file=.env --import tsx apps/api/staff.ts",
     "build": "vite build apps/web",
     "worker": "node --env-file=.env scripts/worker.mjs",
-    "worker:deploy": "vite build apps/web && npx --yes wrangler@4.172.1 deploy",
+    "worker:deploy": "npx --yes wrangler@4.172.1 deploy",
     "check": "tsc --noEmit",
     "test": "vitest run tests/unit.test.ts",
     "e2e": "playwright test",
